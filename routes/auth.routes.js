@@ -1,0 +1,10 @@
+import {Router} from 'express';
+
+// a mini-app that just handles routes (must be only one app for the whole system but there can be several routers)
+const authRouter = Router();
+
+authRouter.post('/sign-up', (req, res) => res.send({title: 'Sign up'}));
+authRouter.post('/sign-in', (req, res) => res.send({title: 'Sign in'}));
+authRouter.post('/sign-out', (req, res) => res.send({title: 'Sign out'}));
+
+export default authRouter;
