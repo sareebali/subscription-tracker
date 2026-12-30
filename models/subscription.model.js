@@ -64,7 +64,7 @@ const subscriptionSchema = new mongoose.Schema({
 }, {timestamps: true}); // adds createdAT and updatedAT fields
 
 // Called before a document/entity is saved - autocalculate the renewalDate if missing
-subscriptionSchema.pre('save', function(next) {
+subscriptionSchema.pre('save', function() {
     if (!this.renewalDate) {
         const renewalPeriod = {
             daily: 1,
@@ -82,7 +82,7 @@ subscriptionSchema.pre('save', function(next) {
         this.status = 'expired';
     }
 
-    next();
+    // next();
 });
 
 const Subscription = mongoose.model('Subscription', subscriptionSchema);
